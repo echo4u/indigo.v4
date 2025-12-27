@@ -5,7 +5,7 @@ svc.prefix = s02/
 
 mysql.class.name = v3.venus.MySQLConnection 
 mysql.driver.name = com.mysql.cj.jdbc.Driver
-mysql.url.name = jdbc:mysql://192.168.20.31:3306/fac_bof_v4?characterEncoding=UTF-8&serverTimezone=UTC
+mysql.url.name = jdbc:mysql://192.168.20.31:3306/fac_indigo_v4?characterEncoding=UTF-8&serverTimezone=UTC
 mysql.user.name = fac_
 mysql.password = q1w2e3r4TY 
 mysql.init.count = 1
