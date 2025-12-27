@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+        <!-- <property name="LOG_DIR" value="c:/Users/echoo/test" /> -->
+        <property name="LOG_DIR" value="/logs" />
+
+        <appender name="console"
+                class="ch.qos.logback.core.ConsoleAppender">
+                <encoder
+                        class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+                        <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level[%thread][%logger{0}] - %msg%n</pattern>
+                </encoder>
+        </appender>
+
+        <appender name="LOG_OUT"
+                class="ch.qos.logback.core.rolling.RollingFileAppender">
+                <file>${LOG_DIR}/indigo.log</file>
+                <!-- <append>true</append> -->
+                <rollingPolicy
+                        class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+                        <!-- daily rollover -->
+                        <fileNamePattern>${LOG_DIR}/indigo.%d{yyyy-MM-dd}.%i.log
+                        </fileNamePattern>
+                        <timeBasedFileNamingAndTriggeringPolicy
+                                class="ch.qos.logback.core.rolling.SizeAndTimeBasedFileNamingAndTriggeringPolicy">
+                        <!--    or whenever the file size reaches 50MB -->
+                                <maxFileSize>50MB</maxFileSize>
+                        </timeBasedFileNamingAndTriggeringPolicy>
+                        <!-- keep 30 days' worth of history -->
+                        <maxHistory>30</maxHistory>
+                </rollingPolicy>
+                <encoder>
+                        <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level[%thread][%logger{0}] - %msg%n</pattern>
+                </encoder>
+        </appender>
+
+
+        <root level="INFO">
+                <appender-ref ref="LOG_OUT" />
+                <appender-ref ref="console" />
+        </root>
+
+</configuration>

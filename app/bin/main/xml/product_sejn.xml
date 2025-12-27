@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<module id = "product_sejn">
+
+	<query id='sch_item_seq' >
+		<value>
+SELECT 
+	lpad(IFNULL(max(ITEM_NO),'0') + 1,3,0) as item_seq
+from PRD_SEJN_CODE 
+where CUST_CD = #cust_code# 
+and SODR_NO = #sodr_no# 
+		</value>
+	</query>
+
+	<query id='ins_prdcode' >
+		<value>
+INSERT into PRD_SEJN_CODE values
+(
+	#cust_code#,
+	#sodr_no#,
+	#prd_type#,
+	#item_seq#
+)
+		</value>
+	</query>
+
+
+
+
+
+
+
+
+
+
+
+
+
+	<query id='ins_label_req' desc='라벨자재 구매 요청'>
+		<value>
+insert into GRN_SEJN_LABEL(rpt_dtime,inven_sq,label_spec,label_texture,label_color,label_coat,label_way,label_press,label_cust_nm,label_ocust_nm,label_prd_code,label_manager_nm,label_deli_type,label_file1_path,label_file1_nm,label_svision_type, is_exist_file1) values
+(
+	#rpt_dtime#,
+	#inven_seq#,
+	#label_spec#,
+	#label_texture#,
+	#label_color#,
+	#label_coat#,
+	#label_way#,
+	#label_press#,
+	#label_cust_nm#,
+	#label_ocust_nm#,
+	#label_prd_code#,
+	#label_manager_nm#,
+	#label_deli_type#,
+	#label_file1_path#,
+	#label_file1_nm#,
+	#label_svision_type#,
+	#is_exist_file1#
+)
+		</value>
+	</query>
+
+
+
+	<query id='sch_label_info'  desc='@ing PK 순서를 바꿔 쿼리했을때 차이점 설명'>
+		<value>
+SELECT 
+	a.rpt_dtime,
+	a.inven_sq as inven_seq,
+	a.title,
+	ifnull(b.label_prd_code,'') as label_prd_code,
+	a.type,
+	ifnull(a.sodr_item_no, '') as sodr_item_no,
+	ifnull(a.sodr_item_title,'') as sodr_item_title,
+	ifnull(a.prev_item_sq,'') as prev_item_seq,
+	ifnull(a.prev_item_no,'') as prev_item_no,
+	ifnull(a.prev_item_title, '') as prev_item_title,
+	ifnull(b.label_spec, '') as label_spec,
+	ifnull(b.label_texture, '') as label_texture,
+	ifnull(b.label_color, '') as label_color,
+	ifnull(b.label_coat, '') as label_coat,
+	ifnull(b.label_way, '') as label_way,
+	ifnull(b.label_press, '') as label_press,
+	ifnull(b.label_manager_nm, '') as label_manager_nm,
+	a.req_qt,
+	a.finish_qt,
+	ifnull(a.unit_price, 0) as unit_price,
+	ifnull(a.total_price,0) as total_price,
+	ifnull(b.label_cust_nm,'') as label_cust_nm,
+	ifnull(b.label_ocust_nm,'') as label_ocust_nm,
+	ifnull(a.ship_place, '') as ship_place,
+	ifnull(a.ship_addr1, '') as ship_addr1,
+	ifnull(a.ship_addr2, '') as ship_addr2,
+	ifnull(a.ship_manager_nm, '') as ship_manager_nm,
+	ifnull(a.ship_manager_phone, '') as ship_manager_phone,
+	b.label_deli_type,
+	b.label_svision_type,
+	date_format(a.finish_r_dtime, '%Y-%m-%d') as finish_r_dtime,
+	ifnull(date_format(a.finish_dtime, '%Y-%m-%d'),'') as finish_dtime,
+	ifnull(b.label_file1_path,'') as label_file1_path,
+	ifnull(b.label_file1_nm,'') as label_file1_nm,
+	ifnull(b.label_file2_path, '') as label_file2_path,
+	ifnull(b.label_file2_nm,'') as label_file2_nm,
+	date_format(a.req_r_dtime, '%Y-%m-%d') as req_r_dtime,
+	date_format(b.data_trans_dtime, '%Y-%m-%d') as data_trans_dtime,
+	ifnull(a.report_desc,'') as report_desc,
+	b.is_exist_file1
+<dynamic type='DQ' id='stat' exp='NULL=YES or EQU_NOT=-1'>
+from GRN_MAT_REPORT a, GRN_SEJN_LABEL b
+</dynamic> 
+<dynamic type='DQ' id='stat' exp='EQU=-1'>
+from GRN_MAT_REPORT_C a, GRN_SEJN_LABEL b
+</dynamic> 
+where a.INVEN_SQ = b.INVEN_SQ 
+and a.RPT_DTIME = b.RPT_DTIME 
+and a.inven_sq = #inven_seq#
+and a.rpt_dtime = #rpt_dtime#
+		</value>
+	</query>
+
+
+	<query id='upd_label_req' desc='@ing PK 순서를 바꿔 쿼리했을때 차이점 설명'>
+		<value>
+update GRN_SEJN_LABEL set 
+	label_spec = #label_spec#,
+	LABEL_TEXTURE = #label_texture#,
+	LABEL_COLOR = #label_color#,
+	LABEL_COAT = #label_coat#,
+	LABEL_WAY = #label_way#,
+	LABEL_PRESS = #label_press#,
+	LABEL_CUST_NM = #label_cust_nm#,
+	LABEL_OCUST_NM = #label_ocust_nm#,
+	LABEL_FILE1_PATH = #label_file1_path#,
+	LABEL_FILE2_PATH = #label_file2_path#,
+	LABEL_FILE1_NM = #label_file1_nm#,
+	LABEL_FILE2_NM = #label_file2_nm#,
+	LABEL_PRD_CODE = #label_prd_code#,
+	LABEL_MANAGER_NM  = #label_manager_nm#,
+	LABEL_DELI_TYPE = #label_deli_type#,
+	LABEL_SVISION_TYPE = #label_svision_type#,
+	IS_EXIST_FILE1 = #is_exist_file1#
+where RPT_DTIME = #rpt_dtime#
+and INVEN_SQ = #inven_seq#
+		</value>
+	</query>
+
+	<query id='upd_label_res' >
+		<value>
+update GRN_SEJN_LABEL set 
+	LABEL_FILE1_PATH = #label_file1_path#,
+	LABEL_FILE2_PATH = #label_file2_path#,
+	LABEL_FILE1_NM = #label_file1_nm#,
+	LABEL_FILE2_NM = #label_file2_nm#
+where RPT_DTIME = #rpt_dtime#
+and INVEN_SQ = #inven_seq#
+		</value>
+	</query>
+
+
+	<query id='upd_label_all_res' >
+		<value>
+update GRN_MAT_REPORT a
+	inner join GRN_SEJN_LABEL b ON a.rpt_dtime = b.rpt_dtime and a.inven_sq = b.inven_sq
+set 
+<dynamic type='DQ' id='finish_dtime' exp='NULL=NO'>
+	a.FINISH_DTIME = #finish_dtime#,
+</dynamic>
+<dynamic type='DQ' id='label_file1_path' exp='NULL=NO'>
+	b.LABEL_FILE1_PATH = #label_file1_path#,
+	b.LABEL_FILE1_NM = #label_file1_nm#,
+</dynamic>
+<dynamic type='DQ' id='label_file2_path' exp='NULL=NO'>
+	b.LABEL_FILE2_PATH = #label_file2_path#,
+	b.LABEL_FILE2_NM = #label_file2_nm#,
+</dynamic>
+	a.CALLING_WTER = #USR_ID#,
+	a.CALLING_WTER_NM = #USR_NM#	
+where a.rpt_dtime = #rpt_dtime#
+and a.inven_sq = #inven_seq#
+		</value>
+	</query>
+
+	<query id='upd_label_trans_date' >
+		<value>
+update GRN_SEJN_LABEL a
+	inner join GRN_MAT_REPORT b ON a.rpt_dtime = b.rpt_dtime and a.inven_sq = b.inven_sq
+set 
+	DATA_TRANS_DTIME = #data_trans_dtime#
+where b.ITEM_SQ = #item_seq#
+		</value>
+	</query>
+
+	<query id='sch_report_list_req'>
+		<value>
+SELECT 
+	a.rpt_dtime,
+	a.inven_sq as inven_seq,
+	a.stat,
+	a.type,
+	a.chain_cd,
+	b.label_cust_nm,
+	b.label_ocust_nm,
+	CASE 
+		when a.type = 0 then '신규'
+		when a.type = 1 then '재주문'
+		when a.type = 2 then '변경'
+	END as type_nm,
+	CASE 
+		when chain_cd = 221 then '라벨'		
+		when chain_cd = 2111 then '일반지'		
+		when chain_cd = 2112 then '수입지'		
+		when chain_cd = 2113 then '특수지'		
+	END as chain_nm,
+	date_format(a.req_r_dtime, '%Y-%m-%d') as req_r_dtime,
+	ifnull(date_format(a.order_dtime, '%Y-%m-%d'),'') as order_dtime,
+	date_format(a.finish_r_dtime, '%Y-%m-%d') as finish_r_dtime,
+	a.sodr_item_no,
+	a.title,
+	a.calling_cd,
+	a.calling_nm,
+	a.req_qt,
+	a.ship_place,
+	ifnull(date_format(a.finish_dtime, '%Y-%m-%d'),'') as finish_dtime,
+	a.unit_price,
+	a.total_price,
+	a.finish_qt
+<dynamic type='DQ' id='stat' exp='NULL=YES or EQU_NOT=-1'>
+from GRN_MAT_REPORT a
+inner join GRN_SEJN_LABEL b on a.inven_sq = b.inven_sq and a.rpt_dtime = b.rpt_dtime 
+</dynamic> 
+<dynamic type='DQ' id='stat' exp='EQU=-1'>
+from GRN_MAT_REPORT_C a
+inner join GRN_SEJN_LABEL b on a.inven_sq = b.inven_sq and a.rpt_dtime = b.rpt_dtime 
+</dynamic> 
+where a.CALLED_CD = #CNT_CD#
+and a.chain_cd like #chain_cd%#
+<dynamic type='DQ' id='_search_type' exp='EQU=req_r_dtime'>
+and REQ_R_DTIME BETWEEN str_to_date( concat(#_from#,'0000') , '%Y-%m-%d%H%i') and str_to_date( concat(#_to#,'2359') , '%Y-%m-%d%H%i') 
+</dynamic> 
+<dynamic type='DQ' id='_search_type' exp='EQU=order_dtime'>
+and order_dtime BETWEEN str_to_date( concat(#_from#,'0000') , '%Y-%m-%d%H%i') and str_to_date( concat(#_to#,'2359') , '%Y-%m-%d%H%i') 
+</dynamic> 
+<dynamic type='DQ' id='_search_type' exp='EQU=finish_dtime'>
+and finish_dtime BETWEEN str_to_date( concat(#_from#,'0000') , '%Y-%m-%d%H%i') and str_to_date( concat(#_to#,'2359') , '%Y-%m-%d%H%i') 
+</dynamic> 
+<dynamic type='DQ' id='_search_type' exp='EQU=finish_r_dtime'>
+and finish_r_dtime BETWEEN str_to_date( concat(#_from#,'0000') , '%Y-%m-%d%H%i') and str_to_date( concat(#_to#,'2359') , '%Y-%m-%d%H%i') 
+</dynamic> 
+<dynamic type='DQ' id='ship_place' exp='NULL=NO'>
+and ship_place like #ship_place%# 
+</dynamic> 
+<dynamic type='DQ' id='label_prd_code' exp='NULL=NO'>
+and label_prd_code like #label_prd_code%# 
+</dynamic> 
+<dynamic type='DQ' id='stat' exp='NULL=NO and EQU_NOT=-1'>
+and a.stat = #stat#
+</dynamic> 
+<dynamic type='DQ' id='type' exp='NULL=NO'>
+and a.type = #type#
+</dynamic> 
+<dynamic type='DQ' id='sodr_item_no' exp='NULL=NO'>
+and a.sodr_item_no = #sodr_item_no#
+</dynamic> 
+<dynamic type='DQ' id='title' exp='NULL=NO'>
+and a.title like #title%#
+</dynamic> 
+<dynamic type='DQ' id='label_cust_nm' exp='NULL=NO'>
+and (b.label_cust_nm like #label_cust_nm%# 
+  or b.label_ocust_nm like #label_cust_nm%#)
+</dynamic> 
+<dynamic type='DQ' id='_search_type' exp='EQU=req_r_dtime'>
+order by a.req_r_dtime desc
+</dynamic> 
+<dynamic type='DQ' id='_search_type' exp='EQU=order_dtime'>
+order by a.order_dtime desc, a.req_r_dtime desc
+</dynamic> 
+<dynamic type='DQ' id='_search_type' exp='EQU=finish_dtime'>
+order by a.finish_dtime desc, a.req_r_dtime desc
+</dynamic> 
+<dynamic type='DQ' id='_search_type' exp='EQU=finish_r_dtime'>
+order by a.finish_r_dtime desc, a.req_r_dtime desc
+</dynamic> 
+		</value>
+	</query>
+
+	<query id='sch_report_list_res'>
+		<value>
+SELECT 
+	a.rpt_dtime,
+	a.inven_sq as inven_seq,
+	a.stat,
+	a.type,
+	a.chain_cd,
+	b.label_cust_nm,
+	b.label_ocust_nm,
+	CASE 
+		when a.type = 0 then '신규'
+		when a.type = 1 then '재주문'
+		when a.type = 2 then '변경'
+	END as type_nm,
+	CASE 
+		when chain_cd = 221 then '라벨'		
+		when chain_cd = 2111 then '일반지'		
+		when chain_cd = 2112 then '수입지'		
+		when chain_cd = 2113 then '특수지'		
+	END as chain_nm,
+	date_format(a.req_r_dtime, '%Y-%m-%d') as req_r_dtime,
+	ifnull(date_format(a.order_dtime, '%Y-%m-%d'),'') as order_dtime,
+	date_format(a.finish_r_dtime, '%Y-%m-%d') as finish_r_dtime,
+	a.sodr_item_no,
+	a.title,
+	a.req_qt,
+	a.ship_place,
+	ifnull(date_format(a.finish_dtime, '%Y-%m-%d'),'') as finish_dtime,
+	a.unit_price,
+	a.total_price,
+	a.finish_qt
+<dynamic type='DQ' id='stat' exp='NULL=YES or EQU_NOT=-1'>
+from GRN_MAT_REPORT a
+inner join GRN_SEJN_LABEL b on a.inven_sq = b.inven_sq and a.rpt_dtime = b.rpt_dtime 
+</dynamic> 
+<dynamic type='DQ' id='stat' exp='EQU=-1'>
+from GRN_MAT_REPORT_C a
+inner join GRN_SEJN_LABEL b on a.inven_sq = b.inven_sq and a.rpt_dtime = b.rpt_dtime 
+</dynamic> 
+where a.CALLING_CD = #CNT_CD#
+and a.chain_cd like #chain_cd%#
+<dynamic type='DQ' id='_search_type' exp='EQU=req_r_dtime'>
+and REQ_R_DTIME BETWEEN str_to_date( concat(#_from#,'0000') , '%Y-%m-%d%H%i') and str_to_date( concat(#_to#,'2359') , '%Y-%m-%d%H%i') 
+</dynamic> 
+<dynamic type='DQ' id='_search_type' exp='EQU=order_dtime'>
+and order_dtime BETWEEN str_to_date( concat(#_from#,'0000') , '%Y-%m-%d%H%i') and str_to_date( concat(#_to#,'2359') , '%Y-%m-%d%H%i') 
+</dynamic> 
+<dynamic type='DQ' id='_search_type' exp='EQU=finish_dtime'>
+and finish_dtime BETWEEN str_to_date( concat(#_from#,'0000') , '%Y-%m-%d%H%i') and str_to_date( concat(#_to#,'2359') , '%Y-%m-%d%H%i') 
+</dynamic> 
+<dynamic type='DQ' id='_search_type' exp='EQU=finish_r_dtime'>
+and finish_r_dtime BETWEEN str_to_date( concat(#_from#,'0000') , '%Y-%m-%d%H%i') and str_to_date( concat(#_to#,'2359') , '%Y-%m-%d%H%i') 
+</dynamic> 
+<dynamic type='DQ' id='ship_place' exp='NULL=NO'>
+and ship_place like #ship_place%# 
+</dynamic> 
+<dynamic type='DQ' id='stat' exp='NULL=YES'>
+and a.stat <![CDATA[>]]> 0 
+</dynamic> 
+<dynamic type='DQ' id='stat' exp='NULL=NO and EQU_NOT=-1'>
+and a.stat = #stat#
+</dynamic> 
+<dynamic type='DQ' id='type' exp='NULL=NO'>
+and a.type = #type#
+</dynamic> 
+<dynamic type='DQ' id='sodr_item_no' exp='NULL=NO'>
+and a.sodr_item_no = #sodr_item_no#
+</dynamic> 
+<dynamic type='DQ' id='title' exp='NULL=NO'>
+and a.title like #title%#
+</dynamic> 
+<dynamic type='DQ' id='label_cust_nm' exp='NULL=NO'>
+and (b.label_cust_nm like #label_cust_nm%# 
+  or b.label_ocust_nm like #label_cust_nm%#)
+</dynamic> 
+<dynamic type='DQ' id='_search_type' exp='EQU=req_r_dtime'>
+order by a.req_r_dtime desc
+</dynamic> 
+<dynamic type='DQ' id='_search_type' exp='EQU=order_dtime'>
+order by a.order_dtime desc, a.req_r_dtime desc
+</dynamic> 
+<dynamic type='DQ' id='_search_type' exp='EQU=finish_dtime'>
+order by a.finish_dtime desc, a.req_r_dtime desc
+</dynamic> 
+<dynamic type='DQ' id='_search_type' exp='EQU=finish_r_dtime'>
+order by a.finish_r_dtime desc, a.req_r_dtime desc
+</dynamic> 
+		</value>
+	</query>
+
+	<query id='del_label_req' >
+		<value>
+delete from GRN_SEJN_LABEL
+where RPT_DTIME = #rpt_dtime#
+and INVEN_SQ = #inven_seq#
+		</value>
+	</query>
+	<query id='ins_label_hist' desc='라벨자재 이력 등록'>
+		<value>
+INSERT INTO GRN_LABEL_HIST
+(RPT_DTIME, INVEN_SQ, FINISH_R_DTIME, LABEL_DESC, WTER, WTER_NM)
+VALUES(#rpt_dtime#, #inven_seq#, #finish_r_dtime#, #label_desc#, #USR_ID#, #USR_NM#);		
+		</value>
+	</query>
+
+	<query id='sch_label_hist'>
+		<value>
+SELECT 
+	date_format(finish_r_dtime, '%Y-%m-%d') as finish_r_dtime,
+	date_format(crt_dtime, '%Y-%m-%d %H:%s') as crt_dtime,
+	wter_nm,
+	label_desc	
+from GRN_LABEL_HIST  
+where rpt_dtime = #rpt_dtime#
+and inven_sq = #inven_seq#
+order by crt_dtime desc
+		</value>
+	</query>
+
+
+
+
+
+
+	<query id='sch_label_stat'>
+		<value>
+SELECT 
+	label_file1_nm,
+	label_file1_path,
+	label_file2_nm,
+	label_file2_path	
+from GRN_SEJN_LABEL  
+where rpt_dtime = #rpt_dtime#
+and inven_sq = #inven_seq#
+		</value>
+	</query>
+
+
+
+	<query id='sch_label_v1_info'>
+		<value>
+select 
+	req_sq as prev_item_seq
+	, sodr_no as prev_item_no
+	, prd_nm as prev_item_title
+	, cust_prd_cd as label_prd_code
+	, label_size as label_spec
+	, label_kind as label_texture
+	, label_print as label_color
+	, label_coat as label_coat
+	, label_type as label_press
+	, label_roll as label_way
+	, sle_usr_nm as label_manager_nm
+	, file_nm as label_file1_path
+from _V1_GRN_SEJN_LABEL 
+where req_sq = #item_seq#
+		</value>
+	</query>
+
+
+
+</module>

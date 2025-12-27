@@ -1,0 +1,14 @@
+svc.broker = tcp://192.168.20.31:1883
+svc.id = sfac
+svc.pass = 1234
+svc.prefix = s02/
+
+mysql.class.name = v3.venus.MySQLConnection 
+mysql.driver.name = com.mysql.cj.jdbc.Driver
+mysql.url.name = jdbc:mysql://192.168.20.31:3306/fac_bof_v4?characterEncoding=UTF-8&serverTimezone=UTC
+mysql.user.name = fac_
+mysql.password = q1w2e3r4TY 
+mysql.init.count = 1
+mysql.max.count = 5
+mysql.validation.query = SELECT 1;
+

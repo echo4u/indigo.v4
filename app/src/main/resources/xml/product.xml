@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<module id = "product">
+
+
+	<query id='ins_prdcode' >
+		<value>
+INSERT INTO PRD_INFO(prd_cd,prd_nm,CNT_CD) values
+(
+	#prd_code#,
+	#prd_nm#,
+	#CNT_CD#
+)
+		</value>
+	</query>
+
+
+	<query id='sch_prdinfo' >
+		<value>
+SELECT 
+	prd_cd,
+	rev_cd as rev_code,
+	rev_no,
+	prd_nm
+from PRD_INFO
+where CNT_CD = #CNT_CD# 
+and PRD_CD = #prd_code# 
+		</value>
+	</query>
+
+	<query id='upd_revision' >
+		<value>
+update PRD_INFO set 
+	rev_cd = #rev_code#,
+	rev_no = #rev_no#
+where CNT_CD = #CNT_CD# 
+and PRD_CD = #prd_code# 
+		</value>
+	</query>
+
+
+
+
+
+
+
+
+
+</module>
